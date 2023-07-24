@@ -1,6 +1,6 @@
 ## Installation
 
-* [Conda](installation-conda)
+* [Conda](Installation:-Conda)
 * [Docker](installation-docker)
 * [Source](installation-source)
 
