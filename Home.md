@@ -1,9 +1,9 @@
 ## Installation
 
-* [Conda](Installation:-Conda)
-* [Docker](installation-docker)
-* [Source](installation-source)
+* [[Conda|Installation:-Conda]]
+* [[Docker|Installation:-Docker]]
+* [[Source|Installation:-Source]]
 
 ## Developer Documentation
-* [Generating Bindings](developer-bindings)
-* [User Projects](developer-projects)
+* [[Generating Bindings|Developer:-Bindings]]
+* [[User Projects|Developer:-Projects]]
