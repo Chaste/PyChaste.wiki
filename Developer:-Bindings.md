@@ -1,5 +1,4 @@
-* Install Chaste dependencies. See https://chaste.github.io/ for detailed guidance.
-
+## Setup CPPWG
 * Install CPPWG dependencies
 ```
 sudo apt-get install castxml
@@ -15,6 +14,9 @@ git clone --recursive https://github.com/Chaste/cppwg.git
 ```
 export PYTHONPATH="$(pwd)/cppwg:${PYTHONPATH}"
 ```
+
+## Setup Chaste and PyChaste
+* Install Chaste dependencies. See https://chaste.github.io/ for detailed guidance.
 
 * Clone Chaste
 ```
@@ -34,11 +36,12 @@ cd build
 cmake ..
 ```
 
-* Update `PyChaste/dynamic/wrapper_generators/package_info.yaml`. See [[Package Info Yaml|Developer:-Package-Info-Yaml]] for detailed guidance.
+## Wrapper generation
+* Update the wrapper configuration in `PyChaste/dynamic/wrapper_generators/package_info.yaml`. See [[Package Info Yaml|Developer:-Package-Info-Yaml]] for detailed guidance.
 
-* Generate wrappers
+* Generate the wrappers:
 ```
 make -j4 project_PyChaste_Python_Bindings
 ```
 
-* Wrappers will be created in `PyChaste/dynamic/wrappers`.
+* The wrapper code will be written to `PyChaste/dynamic/wrappers`.
