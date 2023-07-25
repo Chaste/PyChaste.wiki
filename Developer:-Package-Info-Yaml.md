@@ -81,9 +81,10 @@ common_include_file: OFF
 ```
 
 ## /template_substitutions
-This is for explicitly instantiating all matching templates.
+This specifies a list of `signature` and `replacement` pairs for explicitly instantiating all matching templates.
 
-```
+Example:
+```yaml
 template_substitutions:
   - signature: <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
     replacement: [[2, 2], [3, 3]]
@@ -96,6 +97,9 @@ template_substitutions:
   - signature: <unsigned DIM>
     replacement: [[2], [3]]
 ```
+
+From the above settings, all templates which have the signature `<unsigned ELEMENT_DIM, unsigned SPACE_DIM>` will be explicitly instantiated in wrapper code with `<2,2>` and `<3,3>`, etc.
+
 
 ## /pointer_call_policy
 Default value for py::return_value_policy
