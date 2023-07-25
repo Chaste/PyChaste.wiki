@@ -219,7 +219,7 @@ modules:
 `CPPWG_SOURCEROOT` is a variable holding the path to the root directory of the source tree.
 
 #### /modules/classes/excluded_methods
-Class methods to exclude from wrapping.
+Class methods that should not be wrapped.
 
 Example:
 ```yaml
@@ -235,7 +235,9 @@ modules:
 ```
 
 #### /modules/classes/excluded_variables
+Class variables that should not be wrapped. This setting is currently does nothing as no class variables are wrapped.
 
+Example:
 ```
 modules:
 - name: core
@@ -246,13 +248,22 @@ modules:
 ```
 
 #### /modules/classes/name_override
+Class name to be used instead of the one provided.
 
-```
+Example:
+```yaml
 modules:
 - name: mesh
   classes:
   - name: SharedPottsMeshGenerator
     name_override: PottsMeshGenerator
+```
+
+The configuration above results in wrapper code such as:
+```c++
+typedef SharedPottsMeshGenerator<2> PottsMeshGenerator2;
+
+py::class_<PottsMeshGenerator2, ...>
 ```
 
 #### /modules/classes/prefix_code
