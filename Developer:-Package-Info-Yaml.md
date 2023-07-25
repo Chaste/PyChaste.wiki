@@ -102,41 +102,53 @@ From the above settings, all templates which have the signature `<unsigned ELEME
 
 
 ## /pointer_call_policy
-Default value for py::return_value_policy
+The default value of [`pybind11::return_value_policy`](https://pybind11.readthedocs.io/en/stable/advanced/functions.html) for pointers.
 
-```
+Example:
+```yaml
 pointer_call_policy: reference
 ```
 
 ## /reference_call_policy
-Default value for py::return_value_policy
+The default value of [`pybind11::return_value_policy`](https://pybind11.readthedocs.io/en/stable/advanced/functions.html) for references.
 
-```
+Example:
+```yaml
 reference_call_policy: reference_internal
 ```
 
 ## /modules
-Modules importable from Python
+A list of Python modules to group the wrappers into.
 
-```
-modules:
-- name: core
-- name: ode
-- name: pde
-- name: mesh
-- name: cell_based
-- name: tutorial
-- name: visualization
-```
-
-### Sub-sections in /modules
+### Sections under /modules
+* name
 * source_locations
 * classes
 
-### /modules/source_locations
-Paths to module source files
-
+Example:
+```yaml
+modules:
+- name: core
+  source_locations: ...
+  classes: ...
+- name: cell_based
+  source_locations: ...
+  classes: ...
 ```
+
+### /modules/name
+The name of the module
+Example:
+```yaml
+modules:
+- name: core
+```
+
+### /modules/source_locations
+Paths to source files to be included in the module
+
+Example:
+```yaml
 modules:
 - name: core
   source_locations:
@@ -146,9 +158,10 @@ modules:
 ```
 
 ### /modules/classes
-Classes to be wrapped in module
+A list of classes to be wrapped into the module
 
-```
+Example:
+```yaml
 modules:
 - name: core
   classes:
@@ -165,7 +178,7 @@ modules:
   - name: ChasteBuildInfo
 ```
 
-### Sub-sections in /modules/classes
+### Sections under /modules/classes
 * constructor_arg_type_excludes
 * custom_generator
 * excluded_methods
@@ -177,9 +190,10 @@ modules:
 * template_substitutions
 
 ### /modules/classes/constructor_arg_type_excludes
-Constructors to exclude from class
+List of constructor signatures to exclude from the wrapped class.
 
-```
+Example
+```yaml
 modules:
 - name: mesh
   classes:
