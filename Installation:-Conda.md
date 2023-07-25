@@ -3,7 +3,7 @@
 To install PyChaste in a new `conda` environment (e.g. `pychaste_env`):
 
 ```
-mamba env create -n pychaste_env -c pychaste -c conda-forge -c bioconda chaste
+mamba create -n pychaste_env -c pychaste -c conda-forge -c bioconda chaste
 ```
 
 To install PyChaste in the current `conda` environment:
