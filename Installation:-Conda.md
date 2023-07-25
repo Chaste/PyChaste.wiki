@@ -1,4 +1,4 @@
-`mamba` can speed up the PyChaste `conda` installation significantly. In the steps below, `conda` can be used if `mamba` is not installed, but this is not recommended. See the [mamba docs](https://mamba.readthedocs.io) for detailed guidance on how to install `mamba`. 
+`Mamba` can speed up the PyChaste `conda` installation significantly. In the steps below, `conda` can be used if `mamba` is not installed, but this is not recommended. See the [mamba docs](https://mamba.readthedocs.io) for detailed guidance on how to install `mamba`. 
 
 * To install PyChaste in a new `conda` environment (e.g. `pychaste_env`):
 
