@@ -179,7 +179,7 @@ modules:
   - name: ChasteBuildInfo
 ```
 
-### Sections under /modules/classes
+#### Sections under /modules/classes
 * constructor_arg_type_excludes
 * custom_generator
 * excluded_methods
@@ -190,7 +190,7 @@ modules:
 * source_includes
 * template_substitutions
 
-### /modules/classes/constructor_arg_type_excludes
+#### /modules/classes/constructor_arg_type_excludes
 List of constructor signatures to exclude from the wrapped class.
 
 Example:
@@ -204,7 +204,7 @@ modules:
     - TetrahedralMesh<2, 2>
 ```
 
-### /modules/classes/custom_generator
+#### /modules/classes/custom_generator
 Specifies the path to a custom script for generating wrappers for a class.
 
 Example:
@@ -218,7 +218,7 @@ modules:
 
 `CPPWG_SOURCEROOT` is a variable holding the path to the root directory of the source tree.
 
-### /modules/classes/excluded_methods
+#### /modules/classes/excluded_methods
 Class methods to exclude from wrapping.
 
 Example:
@@ -234,7 +234,7 @@ modules:
     - SetupMat
 ```
 
-### /modules/classes/excluded_variables
+#### /modules/classes/excluded_variables
 
 ```
 modules:
@@ -245,7 +245,7 @@ modules:
     - MASTER_RANK # MPI not wrapped here
 ```
 
-### /modules/classes/name_override
+#### /modules/classes/name_override
 
 ```
 modules:
@@ -255,7 +255,7 @@ modules:
     name_override: PottsMeshGenerator
 ```
 
-### /modules/classes/prefix_code
+#### /modules/classes/prefix_code
 
 ```
 modules:
@@ -267,7 +267,7 @@ modules:
     - PYBIND11_MAKE_OPAQUE(Mat); 
 ```
 
-### /modules/classes/source_file
+#### /modules/classes/source_file
 
 ```
 modules:
@@ -277,7 +277,7 @@ modules:
     source_file: Version.hpp
 ```
 
-### /modules/classes/source_includes
+#### /modules/classes/source_includes
 
 ```
 modules:
@@ -289,7 +289,7 @@ modules:
     - <petsc/private/matimpl.h> # forward decl
 ```
 
-### /modules/classes/template_substitutions
+#### /modules/classes/template_substitutions
 Parameters for explicitly instantiating matching templates for this class.
 
 ```
