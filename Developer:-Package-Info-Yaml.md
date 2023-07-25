@@ -9,7 +9,7 @@ Top-level sections in `package_info.yaml`:
 * `reference_call_policy`
 * `modules`
 
-## /name
+## name
 Project name. Used as a prefix for Python-importable modules.
 
 Example:
@@ -19,7 +19,7 @@ name: chaste_project_PyChaste
 
 This will result in module names such as `_chaste_project_PyChaste_cell_based` for the `cell_based` module.
 
-## /source_includes
+## source_includes
 List of headers to be included in all C++ wrappers.
 
 Example:
@@ -43,7 +43,7 @@ From the configuration above, the following will be added at the top of all wrap
 #include "UblasIncludes.hpp"
 ```
 
-## /smart_ptr_type
+## smart_ptr_type
 Default smart pointer type to be used with [`PYBIND11_DECLARE_HOLDER_TYPE`](https://pybind11.readthedocs.io/en/stable/advanced/smart_ptrs.html) in all C++ wrappers:
 
 Example:
@@ -56,7 +56,7 @@ From the setting above, this will be be added in all wrapper code:
 PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared_ptr<T>);
 ```
 
-## /common_include_file
+## common_include_file
 As part of the wrapper generation process, a `wrapper_header_collection.hpp` file is created which contains headers, template instantiations, and typedefs needed for all wrappers. For example:
 
 ```c++
@@ -80,7 +80,7 @@ The `common_include_file` key allows supplying the path to a manually created `w
 common_include_file: OFF
 ```
 
-## /template_substitutions
+## template_substitutions
 This specifies a list of `signature` and `replacement` pairs for explicitly instantiating all matching templates.
 
 Example:
@@ -101,7 +101,7 @@ template_substitutions:
 From the above settings, all templates which have the signature `<unsigned ELEMENT_DIM, unsigned SPACE_DIM>` will be explicitly instantiated in wrapper code with `<2,2>` and `<3,3>`, etc.
 
 
-## /pointer_call_policy
+## pointer_call_policy
 The default value of [`pybind11::return_value_policy`](https://pybind11.readthedocs.io/en/stable/advanced/functions.html) for pointers.
 
 Example:
@@ -109,7 +109,7 @@ Example:
 pointer_call_policy: reference
 ```
 
-## /reference_call_policy
+## reference_call_policy
 The default value of [`pybind11::return_value_policy`](https://pybind11.readthedocs.io/en/stable/advanced/functions.html) for references.
 
 Example:
@@ -117,10 +117,10 @@ Example:
 reference_call_policy: reference_internal
 ```
 
-## /modules
+## modules
 A list of Python modules to group the wrappers into.
 
-### Sections under /modules
+### Sections under `modules`
 * name
 * source_locations
 * classes
@@ -136,7 +136,7 @@ modules:
   classes: ...
 ```
 
-### /modules/name
+### modules/name
 The name of the module.
 
 Example:
@@ -145,7 +145,7 @@ modules:
 - name: core
 ```
 
-### /modules/source_locations
+### modules/source_locations
 Paths to source files to be included in the module
 
 Example:
@@ -158,7 +158,7 @@ modules:
   - linalg/src
 ```
 
-### /modules/classes
+### modules/classes
 A list of classes to be wrapped into the module
 
 Example:
@@ -179,7 +179,7 @@ modules:
   - name: ChasteBuildInfo
 ```
 
-#### Sections under /modules/classes
+#### Sections under `modules/classes`
 * name
 * name_override
 * constructor_arg_type_excludes
@@ -191,7 +191,7 @@ modules:
 * source_includes
 * template_substitutions
 
-#### /modules/classes/name
+#### modules/classes/name
 The name of the class to wrap.
 
 Example:
@@ -202,7 +202,7 @@ modules:
   - name: VertexMesh
 ```
 
-#### /modules/classes/name_override
+#### modules/classes/name_override
 A class name to be used in place of the original.
 
 Example:
@@ -221,7 +221,7 @@ typedef SharedPottsMeshGenerator<2> PottsMeshGenerator2;
 py::class_<PottsMeshGenerator2, ...>
 ```
 
-#### /modules/classes/constructor_arg_type_excludes
+#### modules/classes/constructor_arg_type_excludes
 List of constructor signatures to exclude from the wrapped class.
 
 Example:
@@ -235,7 +235,7 @@ modules:
     - TetrahedralMesh<2, 2>
 ```
 
-#### /modules/classes/custom_generator
+#### modules/classes/custom_generator
 Specifies the path to a custom script for generating wrappers for a class.
 
 Example:
@@ -249,7 +249,7 @@ modules:
 
 `CPPWG_SOURCEROOT` is a variable holding the path to the root directory of the source tree.
 
-#### /modules/classes/excluded_methods
+#### modules/classes/excluded_methods
 Class methods that should not be wrapped.
 
 Example:
@@ -265,7 +265,7 @@ modules:
     - SetupMat
 ```
 
-#### /modules/classes/excluded_variables
+#### modules/classes/excluded_variables
 Class variables that should not be wrapped. This setting is currently does nothing as no class variables are wrapped.
 
 Example:
@@ -278,7 +278,7 @@ modules:
     - MASTER_RANK # MPI not wrapped here
 ```
 
-#### /modules/classes/prefix_code
+#### modules/classes/prefix_code
 Custom C++ code to place at the top of a class wrapper.
 
 Example:
@@ -292,7 +292,7 @@ modules:
     - PYBIND11_MAKE_OPAQUE(Mat); 
 ```
 
-#### /modules/classes/source_file
+#### modules/classes/source_file
 Specifies the source file that contains the class definition. This is necessary if the filename does not match the class name.
 
 Example:
@@ -304,7 +304,7 @@ modules:
     source_file: Version.hpp
 ```
 
-#### /modules/classes/source_includes
+#### modules/classes/source_includes
 A list of headers to be included in the C++ wrappers for this class.
 
 Example:
@@ -318,7 +318,7 @@ modules:
     - <petsc/private/matimpl.h> # forward decl
 ```
 
-#### /modules/classes/template_substitutions
+#### modules/classes/template_substitutions
 A list of explicit template instantiations to be made for this class.
 
 Example
