@@ -10,9 +10,8 @@ git clone --recursive https://github.com/Chaste/PyChaste.git Chaste/projects/PyC
 
 Create a build folder and configure Chaste
 ```
-cd Chaste
-mkdir build
-cd build
+mkdir -p Chaste/build
+cd Chaste/build
 cmake ..
 ```
 
