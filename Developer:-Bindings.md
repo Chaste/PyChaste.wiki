@@ -38,5 +38,5 @@ cmake ..
 
 * Generate bindings
 ```
-make j4 project_PyChaste_Python_Bindings
+make -j4 project_PyChaste_Python_Bindings
 ```
