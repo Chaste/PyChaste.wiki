@@ -20,8 +20,8 @@ cmake ..
 
 * Build PyChaste
 ```
-make chaste_project_PyChaste -j4
-make chaste_project_PyChaste_Python -j4
+make -j4 chaste_project_PyChaste
+make -j4 chaste_project_PyChaste_Python
 ```
 
 * Install PyChaste
