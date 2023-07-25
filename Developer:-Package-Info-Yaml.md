@@ -33,7 +33,7 @@ source_includes:
   - UblasIncludes.hpp
 ```
 
-The following will be added at the top of all wrapper code.
+From the configuration above, the following will be added at the top of all wrapper code:
 ```c++
 #include <set>
 #include <vector>
@@ -51,7 +51,7 @@ Example:
 smart_ptr_type: boost::shared_ptr
 ```
 
-This will be be added in all wrapper code:
+From the setting above, this will be be added in all wrapper code:
 ```c++
 PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared_ptr<T>);
 ```
@@ -137,7 +137,8 @@ modules:
 ```
 
 ### /modules/name
-The name of the module
+The name of the module.
+
 Example:
 ```yaml
 modules:
@@ -192,7 +193,7 @@ modules:
 ### /modules/classes/constructor_arg_type_excludes
 List of constructor signatures to exclude from the wrapped class.
 
-Example
+Example:
 ```yaml
 modules:
 - name: mesh
@@ -204,8 +205,10 @@ modules:
 ```
 
 ### /modules/classes/custom_generator
+Specifies the path to a custom script for generating wrappers for a class.
 
-```
+Example:
+```yaml
 modules:
 - name: cell_based
   classes:
@@ -213,9 +216,13 @@ modules:
     custom_generator: CPPWG_SOURCEROOT/projects/PyChaste/dynamic/wrapper_generators/CellsGenerator_custom.py
 ```
 
-### /modules/classes/excluded_methods
+`CPPWG_SOURCEROOT` is a variable holding the path to the root directory of the source tree.
 
-```
+### /modules/classes/excluded_methods
+Class methods to exclude from wrapping.
+
+Example:
+```yaml
 modules:
 - name: core
   classes:
