@@ -1,6 +1,6 @@
 ## Installation
 
-* [[Conda|Installation:-Conda]]
+* [[Conda|Installation:-Conda]] (recommended)
 * [[Docker|Installation:-Docker]]
 * [[Source|Installation:-Source]]
 
