@@ -1,5 +1,28 @@
-## Pre-requisites
+Install pre-requisites
 ```
 sudo apt-get install castxml
 pip install pygccxml pyyaml
+```
+
+Clone Chaste
+```
+git clone --recursive https://github.com/Chaste/Chaste.git
+```
+
+Clone PyChaste into the Chaste projects directory
+```
+git clone --recursive https://github.com/Chaste/PyChaste.git Chaste/projects/PyChaste
+```
+
+Create a build folder and configure Chaste
+cd Chaste
+mkdir build
+cd build
+cmake ..
+
+Update `dynamic/wrapper_generators/package_info.yaml`
+
+Generate bindings
+```
+make j4 project_PyChaste_Python_Bindings
 ```
