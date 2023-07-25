@@ -36,7 +36,9 @@ cmake ..
 
 * Update `PyChaste/dynamic/wrapper_generators/package_info.yaml`. See [[Package Info Yaml|Developer:-Package-Info-Yaml]] for detailed guidance.
 
-* Generate bindings
+* Generate wrappers
 ```
 make -j4 project_PyChaste_Python_Bindings
 ```
+
+* Wrappers will be created in `PyChaste/dynamic/wrappers`.
