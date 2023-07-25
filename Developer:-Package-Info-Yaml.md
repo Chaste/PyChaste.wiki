@@ -1,12 +1,13 @@
-package_info sections
-source_includes
-smart_ptr_type
-common_include_file
-template_substitutions
-pointer_call_policy
-reference_call_policy
-modules
-source_includes
+## package_info sections
+* source_includes
+* smart_ptr_type
+* common_include_file
+* template_substitutions
+* pointer_call_policy
+* reference_call_policy
+* modules
+
+### source_includes
 Headers to be included in all cpp wrapper files:
 
 ```
@@ -19,19 +20,24 @@ source_includes:
   - UblasIncludes.hpp
 ```
 
-smart_ptr_type
+### smart_ptr_type
 Default shared pointer type to be used with  PYBIND11_DECLARE_HOLDER_TYPE:
 
-smart_ptr_type: boost::shared_ptr
+```
+smart_ptr_type: boost::shared_ptr -> PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared_ptr<T>);
+```
 
-PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared_ptr<T>);
-common_include_file
+### common_include_file
 Allows supplying a wrapper_header_collection.hpp file manually.
 
+```
 common_include_file: OFF
-template_substitutions
+```
+
+### template_substitutions
 Parameters for explicitly instantiating all matching templates.
 
+```
 template_substitutions:
   - signature: <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
     replacement: [[2, 2], [3, 3]]
@@ -43,17 +49,26 @@ template_substitutions:
     replacement: [[2], [3]]
   - signature: <unsigned DIM>
     replacement: [[2], [3]]
-pointer_call_policy
+```
+
+### pointer_call_policy
 Default value for py::return_value_policy
 
+```
 pointer_call_policy: reference
-reference_call_policy
+```
+
+### reference_call_policy
 Default value for py::return_value_policy
 
+```
 reference_call_policy: reference_internal
-modules
+```
+
+### modules
 Modules importable from Python
 
+```
 modules:
 - name: core
 - name: ode
@@ -62,9 +77,12 @@ modules:
 - name: cell_based
 - name: tutorial
 - name: visualization
-modules sub-sections
-source_locations
-classes
+```
+
+#### modules sub-sections
+* source_locations
+* classes
+
 modules/source_locations
 Paths to module source files
 
