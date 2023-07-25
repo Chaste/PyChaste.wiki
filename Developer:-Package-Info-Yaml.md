@@ -269,7 +269,7 @@ modules:
 Class variables that should not be wrapped. This setting is currently does nothing as no class variables are wrapped.
 
 Example:
-```
+```yaml
 modules:
 - name: core
   classes:
@@ -279,8 +279,10 @@ modules:
 ```
 
 #### /modules/classes/prefix_code
+Custom C++ code to place at the top of a class wrapper.
 
-```
+Example:
+```yaml
 modules:
 - name: core
   classes:
@@ -291,8 +293,10 @@ modules:
 ```
 
 #### /modules/classes/source_file
+Specifies the source file that contains the class definition. This is necessary if the filename does not match the class name.
 
-```
+Example:
+```yaml
 modules:
 - name: core
   classes:
