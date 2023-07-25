@@ -180,15 +180,46 @@ modules:
 ```
 
 #### Sections under /modules/classes
+* name
+* name_override
 * constructor_arg_type_excludes
 * custom_generator
 * excluded_methods
 * excluded_variables
-* name_override
 * prefix_code
 * source_file
 * source_includes
 * template_substitutions
+
+#### /modules/classes/name
+The name of the class to wrap.
+
+Example:
+```yaml
+modules:
+- name: mesh
+  classes:
+  - name: VertexMesh
+```
+
+#### /modules/classes/name_override
+A class name to be used in place of the original.
+
+Example:
+```yaml
+modules:
+- name: mesh
+  classes:
+  - name: SharedPottsMeshGenerator
+    name_override: PottsMeshGenerator
+```
+
+The configuration above results in wrapper code such as:
+```c++
+typedef SharedPottsMeshGenerator<2> PottsMeshGenerator2;
+
+py::class_<PottsMeshGenerator2, ...>
+```
 
 #### /modules/classes/constructor_arg_type_excludes
 List of constructor signatures to exclude from the wrapped class.
@@ -245,25 +276,6 @@ modules:
   - name: PetscTools
     excluded_variables: 
     - MASTER_RANK # MPI not wrapped here
-```
-
-#### /modules/classes/name_override
-Class name to be used instead of the one provided.
-
-Example:
-```yaml
-modules:
-- name: mesh
-  classes:
-  - name: SharedPottsMeshGenerator
-    name_override: PottsMeshGenerator
-```
-
-The configuration above results in wrapper code such as:
-```c++
-typedef SharedPottsMeshGenerator<2> PottsMeshGenerator2;
-
-py::class_<PottsMeshGenerator2, ...>
 ```
 
 #### /modules/classes/prefix_code
