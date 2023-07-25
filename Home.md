@@ -6,5 +6,4 @@
 
 ## Developer Documentation
 * [[Generating Bindings|Developer:-Bindings]]
-* [[User Projects|Developer:-Projects]]
 * [[Package Info Yaml|Developer:-Package-Info-Yaml]]
