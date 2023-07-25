@@ -1,30 +1,32 @@
-Install pre-requisites
+* Install Chaste dependencies. See https://chaste.github.io/ for detailed guidance.
+
+* Install CPPWG dependencies
 ```
 sudo apt-get install castxml
 pip install pygccxml pyyaml
 ```
 
-Clone CPPWG
+* Clone CPPWG
 ```
 git clone --recursive https://github.com/Chaste/cppwg.git
 ```
 
-Add CPPWG to the `PYTHONPATH`
+* Add CPPWG to the `PYTHONPATH`
 ```
 export PYTHONPATH="$(pwd)/cppwg:${PYTHONPATH}"
 ```
 
-Clone Chaste
+* Clone Chaste
 ```
 git clone --recursive https://github.com/Chaste/Chaste.git
 ```
 
-Clone PyChaste into the Chaste projects directory
+* Clone PyChaste into the Chaste projects directory
 ```
 git clone --recursive https://github.com/Chaste/PyChaste.git Chaste/projects/PyChaste
 ```
 
-Create a build folder and configure Chaste
+* Create a build folder and configure Chaste
 ```
 cd Chaste
 mkdir build
@@ -32,9 +34,9 @@ cd build
 cmake ..
 ```
 
-Update `dynamic/wrapper_generators/package_info.yaml`. See [[Package Info Yaml|Developer:-Package-Info-Yaml]] for detailed guidance.
+* Update `PyChaste/dynamic/wrapper_generators/package_info.yaml`. See [[Package Info Yaml|Developer:-Package-Info-Yaml]] for detailed guidance.
 
-Generate bindings
+* Generate bindings
 ```
 make j4 project_PyChaste_Python_Bindings
 ```
