@@ -1,15 +1,28 @@
 # Sections
-* source_includes
-* smart_ptr_type
-* common_include_file
-* template_substitutions
-* pointer_call_policy
-* reference_call_policy
-* modules
+Top-level sections in `package_info.yaml`:
+* `name`
+* `source_includes`
+* `smart_ptr_type`
+* `common_include_file`
+* `template_substitutions`
+* `pointer_call_policy`
+* `reference_call_policy`
+* `modules`
+
+## /name
+Project name. Used as a prefix for Python-importable modules.
+
+Example:
+```
+name: chaste_project_PyChaste
+```
+
+This will result in modules names like `_chaste_project_PyChaste_cell_based`.
 
 ## /source_includes
-Headers to be included in all cpp wrapper files:
+List of headers to be included in all C++ wrappers.
 
+Example:
 ```
 source_includes:
   - <set>
