@@ -218,7 +218,7 @@ The configuration above results in wrapper code such as:
 ```c++
 typedef SharedPottsMeshGenerator<2> PottsMeshGenerator2;
 
-py::class_<PottsMeshGenerator2, ...>
+pybind11::class_<PottsMeshGenerator2, ...>(m, "PottsMeshGenerator2").def(...);
 ```
 
 #### modules/classes/constructor_arg_type_excludes
