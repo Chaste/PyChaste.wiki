@@ -13,17 +13,17 @@ Top-level sections in `package_info.yaml`:
 Project name. Used as a prefix for Python-importable modules.
 
 Example:
-```
+```yaml
 name: chaste_project_PyChaste
 ```
 
-This will result in modules names like `_chaste_project_PyChaste_cell_based`.
+This will result in module names such as `_chaste_project_PyChaste_cell_based` for the `cell_based` module.
 
 ## /source_includes
 List of headers to be included in all C++ wrappers.
 
 Example:
-```
+```yaml
 source_includes:
   - <set>
   - <vector>
@@ -33,17 +33,50 @@ source_includes:
   - UblasIncludes.hpp
 ```
 
-## /smart_ptr_type
-Default shared pointer type to be used with  PYBIND11_DECLARE_HOLDER_TYPE:
-
+The following will be added at the top of all wrapper code.
+```c++
+#include <set>
+#include <vector>
+#include <string>
+#include <map>
+#include "SmartPointers.hpp"
+#include "UblasIncludes.hpp"
 ```
-smart_ptr_type: boost::shared_ptr -> PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared_ptr<T>);
+
+## /smart_ptr_type
+Default smart pointer type to be used with [`PYBIND11_DECLARE_HOLDER_TYPE`](https://pybind11.readthedocs.io/en/stable/advanced/smart_ptrs.html) in all C++ wrappers:
+
+Example:
+```yaml
+smart_ptr_type: boost::shared_ptr
+```
+
+This will be be added in all wrapper code:
+```c++
+PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared_ptr<T>);
 ```
 
 ## /common_include_file
-Allows supplying a wrapper_header_collection.hpp file manually.
+As part of the wrapper generation process, a `wrapper_header_collection.hpp` file is created which contains headers, template instantiations, and typedefs needed for all wrappers. For example:
 
+```c++
+#include "ChastePoint.hpp"
+#include "Node.hpp"
+
+template class ChastePoint<2>;
+template class ChastePoint<3>;
+template class Node<2>;
+template class Node<3>;
+
+typedef ChastePoint<2> ChastePoint2;
+typedef ChastePoint<3> ChastePoint3;
+typedef Node<2> Node2;
+typedef Node<3> Node3;
 ```
+
+The `common_include_file` key allows supplying the path to a manually created `wrapper_header_collection.hpp`. Setting it to `OFF` will cause the file to be generated automatically:
+
+```yaml
 common_include_file: OFF
 ```
 
