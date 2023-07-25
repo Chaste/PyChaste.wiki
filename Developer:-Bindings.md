@@ -4,6 +4,16 @@ sudo apt-get install castxml
 pip install pygccxml pyyaml
 ```
 
+Clone CPPWG
+```
+git clone --recursive https://github.com/Chaste/cppwg.git
+```
+
+Add CPPWG to the `PYTHONPATH`
+```
+export PYTHONPATH="$(pwd)/cppwg:${PYTHONPATH}"
+```
+
 Clone Chaste
 ```
 git clone --recursive https://github.com/Chaste/Chaste.git
