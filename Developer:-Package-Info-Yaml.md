@@ -81,7 +81,7 @@ common_include_file: OFF
 ```
 
 ## /template_substitutions
-Parameters for explicitly instantiating all matching templates.
+This is for explicitly instantiating all matching templates.
 
 ```
 template_substitutions:
