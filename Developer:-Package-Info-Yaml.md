@@ -305,8 +305,10 @@ modules:
 ```
 
 #### /modules/classes/source_includes
+A list of headers to be included in the C++ wrappers for this class.
 
-```
+Example:
+```yaml
 modules:
 - name: core
   classes:
@@ -317,9 +319,10 @@ modules:
 ```
 
 #### /modules/classes/template_substitutions
-Parameters for explicitly instantiating matching templates for this class.
+A list of explicit template instantiations to be made for this class.
 
-```
+Example
+```yaml
 modules:
 - name: cell_based
   classes:
@@ -340,3 +343,5 @@ modules:
         - [LabelDependentBernoulliTrialCellCycleModel, 2]
         - [LabelDependentBernoulliTrialCellCycleModel, 3]
 ```
+
+The above configuration will instantiate templates such as `CellsGenerator<NoCellCycleModel,2>` etc.
