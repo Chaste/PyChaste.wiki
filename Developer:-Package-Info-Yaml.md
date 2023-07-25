@@ -1,4 +1,4 @@
-# package_info sections
+# Sections
 * source_includes
 * smart_ptr_type
 * common_include_file
@@ -7,7 +7,7 @@
 * reference_call_policy
 * modules
 
-## source_includes
+## /source_includes
 Headers to be included in all cpp wrapper files:
 
 ```
@@ -20,21 +20,21 @@ source_includes:
   - UblasIncludes.hpp
 ```
 
-## smart_ptr_type
+## /smart_ptr_type
 Default shared pointer type to be used with  PYBIND11_DECLARE_HOLDER_TYPE:
 
 ```
 smart_ptr_type: boost::shared_ptr -> PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared_ptr<T>);
 ```
 
-### common_include_file
+## /common_include_file
 Allows supplying a wrapper_header_collection.hpp file manually.
 
 ```
 common_include_file: OFF
 ```
 
-## template_substitutions
+## /template_substitutions
 Parameters for explicitly instantiating all matching templates.
 
 ```
@@ -51,21 +51,21 @@ template_substitutions:
     replacement: [[2], [3]]
 ```
 
-## pointer_call_policy
+## /pointer_call_policy
 Default value for py::return_value_policy
 
 ```
 pointer_call_policy: reference
 ```
 
-## reference_call_policy
+## /reference_call_policy
 Default value for py::return_value_policy
 
 ```
 reference_call_policy: reference_internal
 ```
 
-## modules
+## /modules
 Modules importable from Python
 
 ```
@@ -79,11 +79,11 @@ modules:
 - name: visualization
 ```
 
-### modules sub-sections
+### Sub-sections in /modules
 * source_locations
 * classes
 
-#### modules/source_locations
+### /modules/source_locations
 Paths to module source files
 
 ```
@@ -95,7 +95,7 @@ modules:
   - linalg/src
 ```
 
-#### modules/classes
+### /modules/classes
 Classes to be wrapped in module
 
 ```
@@ -115,7 +115,7 @@ modules:
   - name: ChasteBuildInfo
 ```
 
-#### modules/classes sub-sections
+### Sub-sections in /modules/classes
 * constructor_arg_type_excludes
 * custom_generator
 * excluded_methods
@@ -126,7 +126,7 @@ modules:
 * source_includes
 * template_substitutions
 
-#### modules/classes/constructor_arg_type_excludes
+### /modules/classes/constructor_arg_type_excludes
 Constructors to exclude from class
 
 ```
@@ -139,17 +139,19 @@ modules:
     - TetrahedralMesh<2, 2>
 ```
 
-modules/classes/custom_generator
+### /modules/classes/custom_generator
 
+```
 modules:
 - name: cell_based
   classes:
   - name: CellsGenerator
     custom_generator: CPPWG_SOURCEROOT/projects/PyChaste/dynamic/wrapper_generators/CellsGenerator_custom.py
+```
 
+### /modules/classes/excluded_methods
 
-modules/classes/excluded_methods
-
+```
 modules:
 - name: core
   classes:
@@ -159,26 +161,32 @@ modules:
     - Destroy # No non-const ref to PETSc types
     - ReadPetscObject
     - SetupMat
+```
 
-modules/classes/excluded_variables
+### /modules/classes/excluded_variables
 
+```
 modules:
 - name: core
   classes:
   - name: PetscTools
     excluded_variables: 
     - MASTER_RANK # MPI not wrapped here
+```
 
-modules/classes/name_override
+### /modules/classes/name_override
 
+```
 modules:
 - name: mesh
   classes:
   - name: SharedPottsMeshGenerator
     name_override: PottsMeshGenerator
+```
 
-modules/classes/prefix_code
+### /modules/classes/prefix_code
 
+```
 modules:
 - name: core
   classes:
@@ -186,17 +194,21 @@ modules:
     prefix_code:
     - PYBIND11_MAKE_OPAQUE(Vec); 
     - PYBIND11_MAKE_OPAQUE(Mat); 
+```
 
-modules/classes/source_file
+### /modules/classes/source_file
 
+```
 modules:
 - name: core
   classes:
   - name: ChasteBuildInfo
     source_file: Version.hpp
+```
 
-modules/classes/source_includes
+### /modules/classes/source_includes
 
+```
 modules:
 - name: core
   classes:
@@ -204,10 +216,12 @@ modules:
     source_includes:
     - <petsc/private/vecimpl.h> # forward decl
     - <petsc/private/matimpl.h> # forward decl
+```
 
-modules/classes/template_substitutions
+### /modules/classes/template_substitutions
 Parameters for explicitly instantiating matching templates for this class.
 
+```
 modules:
 - name: cell_based
   classes:
@@ -227,4 +241,4 @@ modules:
         - [BiasedBernoulliTrialCellCycleModel, 3]
         - [LabelDependentBernoulliTrialCellCycleModel, 2]
         - [LabelDependentBernoulliTrialCellCycleModel, 3]
-    
+```
