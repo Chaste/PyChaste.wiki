@@ -32,7 +32,7 @@ cd build
 cmake ..
 ```
 
-Update `dynamic/wrapper_generators/package_info.yaml`
+Update `dynamic/wrapper_generators/package_info.yaml`. See [[Package Info Yaml|Developer:-Package-Info-Yaml]] for detailed guidance.
 
 Generate bindings
 ```
