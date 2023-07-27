@@ -266,7 +266,7 @@ modules:
 ```
 
 #### modules/classes/excluded_variables
-Class variables that should not be wrapped. This setting is currently does nothing as no class variables are wrapped.
+Class variables that should not be wrapped. This setting currently does nothing as class variables are not wrapped.
 
 Example:
 ```yaml
@@ -321,7 +321,7 @@ modules:
 #### modules/classes/template_substitutions
 A list of explicit template instantiations to be made for this class.
 
-Example
+Example:
 ```yaml
 modules:
 - name: cell_based
