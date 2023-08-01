@@ -1,3 +1,6 @@
+# Overview
+`package_info.yaml` contains the configuration which is used to generate PyChaste wrappers.
+
 # Sections
 Top-level sections in `package_info.yaml`:
 * `name`
