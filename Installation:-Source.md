@@ -1,31 +1,35 @@
-* Install Chaste dependencies. See https://chaste.github.io for detailed guidance.
+### Overview
+To build from source, we need the wrappers from the PyChaste repository as well as the upstream C++ code from the Chaste repository. PyChaste is composed as a Chaste user project to make it easier to hook into the existingn CMake configuraton and test system that Chaste already uses.
 
-* Clone Chaste
+### Get the source code
+First, we need to install Chaste dependencies including `boost` and `petsc`. See the guidance on https://chaste.github.io/docs/installguides for a detailed walk through the process of getting Chaste dependencies set up on your system. The source code for Chaste and PyChaste can be obtained from their respective git repositories:
+
 ```
 git clone --recursive https://github.com/Chaste/Chaste.git
 ```
 
-* Clone PyChaste into the Chaste projects directory
+Clone PyChaste into the Chaste projects directory. The `--recursive` option is important as PyChaste includes pybind11 as a submodule. The build will fail without this option.
 ```
-git clone --recursive https://github.com/Chaste/PyChaste.git Chaste/projects/PyChaste
-```
-
-* Create a build folder and configure Chaste
-```
-cd Chaste
-mkdir build
-cd build
-cmake ..
+git clone --recursive https://github.com/Chaste/PyChaste.git /path/to/Chaste/projects/PyChaste
 ```
 
-* Build PyChaste
+### Configure, build, and install
+Create a build folder outside the source tree and generate the CMake configuration:
 ```
-make -j4 chaste_project_PyChaste
-make -j4 chaste_project_PyChaste_Python
+mkdir build && cd build
+cmake /path/to/Chaste
 ```
 
-* Install PyChaste
+Run `make` to build PyChaste:
 ```
-cd projects/PyChaste/python/chaste
+make chaste_project_PyChaste
+make chaste_project_PyChaste_Python
+```
+
+When the above commands have completed, PyChaste python package should now be ready to install. To install:
+```
+cd /path/to/build/projects/PyChaste/python/chaste
 pip install .
 ```
+
+PyChaste is now installed as a Python module on your system.
