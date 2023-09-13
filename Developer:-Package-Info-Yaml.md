@@ -1,5 +1,7 @@
 # Overview
-`package_info.yaml` contains the configuration which is used to generate PyChaste wrappers.
+The `package_info.yaml` file contains the configuration used to generate PyChaste wrappers. The [cppwg](https://github.com/Chaste/cppwg.git) tool, which generates the wrappers, inspects the contents of `package.yaml` and uses this information to determine the C++ files to parse, the template parameter values to apply for explicit instantiation, and various other options that influence how the wrapper code is generated.
+
+This document describes the structure the `package_info.yaml` configuration file. It lists the keys in each section of the file and explains how the generated wrapper code is affected by the values set for each key.
 
 # Sections
 Top-level sections in `package_info.yaml`:
