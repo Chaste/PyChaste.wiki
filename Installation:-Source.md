@@ -13,7 +13,7 @@ Clone PyChaste into the Chaste projects directory. The `--recursive` option is i
 git clone --recursive https://github.com/Chaste/PyChaste.git /path/to/Chaste/projects/PyChaste
 ```
 
-### Configure, build, and install
+### Configure, build and install
 Create a build folder outside the source tree and generate the CMake configuration:
 ```
 mkdir build && cd build
