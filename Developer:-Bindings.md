@@ -1,3 +1,4 @@
+### Overview
 PyChaste uses the [cppwg]( https://github.com/Chaste/cppwg.git) tool to generate wrapper code. This relies on configuration provided in the `package_info.yaml` file. The guidance below describes the process of using `cppwg` to generate wrappers for PyChaste.
 
 ### Setup cppwg
@@ -18,34 +19,32 @@ export PYTHONPATH="/path/to/cppwg:${PYTHONPATH}"
 ```
 
 ### Setup Chaste and PyChaste
-To generate bindings, `cppwg` needs the Chaste C++ source code, configuration from the PyChaste source code, and C++ headers from development releases of Chaste dependencies.
+To generate bindings, `cppwg` needs the Chaste C++ source code, configuration from the PyChaste source code, and C++ headers from releases of Chaste dependencies.
 
-To install Chaste dependencies, see the guidance on https://chaste.github.io/docs/installguides/.
-
-* Clone Chaste
+To install Chaste dependencies, see the guidance on https://chaste.github.io/docs/installguides. The source code for Chaste and PyChaste can be obtained from their respective git repositories:
 ```
 git clone --recursive https://github.com/Chaste/Chaste.git
 ```
 
-* Clone PyChaste into the Chaste projects directory
+Clone PyChaste into the Chaste projects directory. PyChaste is set up as a Chaste user project which makes it straightforward for it to use Chaste's CMake configuraton and test system.
 ```
-git clone --recursive https://github.com/Chaste/PyChaste.git Chaste/projects/PyChaste
-```
-
-* Create a build folder and configure Chaste
-```
-cd Chaste
-mkdir build
-cd build
-cmake ..
+git clone --recursive https://github.com/Chaste/PyChaste.git /path/to/Chaste/projects/PyChaste
 ```
 
-### Wrapper generation
-* Update the wrapper configuration in `PyChaste/dynamic/wrapper_generators/package_info.yaml`. See [[Package Info Yaml|Developer:-Package-Info-Yaml]] for detailed guidance.
+Create a build folder outside the Chaste source tree and generate the CMake configuration which, among other things, locates all dependencies and source paths.
+```
+mkdir build && cd build
+cmake /path/to/Chaste
+```
 
-* Generate the wrappers:
+### Update the wrapper configuration 
+Modify the configuration in `package_info.yaml` and add/remove classes for which wrappers should/should not be generated. For detailed guidance on the contents of `package_info.yaml`, see the guidance on [[Package Info Yaml|Developer:-Package-Info-Yaml]].
+
+### Generate the wrappers
+The CMake configuration for PyChaste contains rules for using `cppwg` to generate wrappers. To start the wrapper generation process, run:
 ```
 make -j4 project_PyChaste_Python_Bindings
 ```
 
-* The wrapper code will be written to `PyChaste/dynamic/wrappers`.
+The code for the wrappers will be written to `PyChaste/dynamic/wrappers`.
+For guidance on compiling the wrappers into a Python module, see the documentation on [[building PyChaste from source|Installation:-Source]].
