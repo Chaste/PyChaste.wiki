@@ -1,24 +1,26 @@
-PyChaste uses the [cppwg]( https://github.com/Chaste/cppwg.git) tool to generate wrapper code. This relies on the configuration provided in the `package_info.yaml` file. The guidance below describes the process of using `cppwg` to generate wrappers for PyChaste.
+PyChaste uses the [cppwg]( https://github.com/Chaste/cppwg.git) tool to generate wrapper code. This relies on configuration provided in the `package_info.yaml` file. The guidance below describes the process of using `cppwg` to generate wrappers for PyChaste.
 
-### Setup CPPWG
-* Install CPPWG dependencies
+### Setup cppwg
+The `cppwg` tool needs `castxml` and `pygccxml` to parse C++ source code and extract the class declarations and function declarations for which wrappers will be generated. It also needs `pyyaml` to parse the configuration in `package_info.yaml`. To install the required dependencies:  
 ```
 sudo apt-get install castxml
 pip install pygccxml pyyaml
 ```
 
-* Clone CPPWG
+Clone the `cppwg` repository, which contains Python code that reads the yaml configuration, parses C++ declarations and generates the corresponding pybind11 wrappers.
 ```
 git clone --recursive https://github.com/Chaste/cppwg.git
 ```
 
-* Add CPPWG to the `PYTHONPATH`
+Add the path to the `cppwg` directory to the `PYTHONPATH` environment variable. This allows Python to import `cppwg` as a module:
 ```
-export PYTHONPATH="$(pwd)/cppwg:${PYTHONPATH}"
+export PYTHONPATH="/path/to/cppwg:${PYTHONPATH}"
 ```
 
 ### Setup Chaste and PyChaste
-* Install Chaste dependencies. See https://chaste.github.io/ for detailed guidance.
+To generate bindings, `cppwg` needs the Chaste C++ source code, configuration from the PyChaste source code, and C++ headers from development releases of Chaste dependencies.
+
+To install Chaste dependencies, see the guidance on https://chaste.github.io/docs/installguides/.
 
 * Clone Chaste
 ```
