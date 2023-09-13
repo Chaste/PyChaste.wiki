@@ -1,3 +1,4 @@
+### Overview
 Installing the PyChaste package from the conda repository is the recommended method for getting PyChaste up and running on your system. As PyChaste has several dependencies that need to be installed along with it, the process of resolving package versions with `conda` can be quite slow. However, `mamba` can speed up the installation significantly. Mamba can be installed from [here](https://mamba.readthedocs.io). 
 
 Although `mamba` is used in the steps below, `conda` can be used instead if `mamba` is not installed. However, the installation process will be much slower.
