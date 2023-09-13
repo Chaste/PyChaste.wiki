@@ -1,4 +1,6 @@
-## Setup CPPWG
+PyChaste uses the [cppwg]( https://github.com/Chaste/cppwg.git) tool to generate wrapper code. This relies on the configuration provided in the `package_info.yaml` file. The guidance below describes the process of using `cppwg` to generate wrappers for PyChaste.
+
+### Setup CPPWG
 * Install CPPWG dependencies
 ```
 sudo apt-get install castxml
@@ -15,7 +17,7 @@ git clone --recursive https://github.com/Chaste/cppwg.git
 export PYTHONPATH="$(pwd)/cppwg:${PYTHONPATH}"
 ```
 
-## Setup Chaste and PyChaste
+### Setup Chaste and PyChaste
 * Install Chaste dependencies. See https://chaste.github.io/ for detailed guidance.
 
 * Clone Chaste
@@ -36,7 +38,7 @@ cd build
 cmake ..
 ```
 
-## Wrapper generation
+### Wrapper generation
 * Update the wrapper configuration in `PyChaste/dynamic/wrapper_generators/package_info.yaml`. See [[Package Info Yaml|Developer:-Package-Info-Yaml]] for detailed guidance.
 
 * Generate the wrappers:
