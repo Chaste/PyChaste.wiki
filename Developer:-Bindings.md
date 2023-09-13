@@ -38,7 +38,7 @@ cmake /path/to/Chaste
 ```
 
 ### Update the wrapper configuration 
-Modify the configuration in `package_info.yaml` and add/remove classes for which wrappers should/should not be generated. For detailed guidance on the contents of `package_info.yaml`, see the guidance on [[Package Info Yaml|Developer:-Package-Info-Yaml]].
+Modify the configuration in `package_info.yaml` and add/remove classes for which wrappers should/should not be generated. For detailed guidance on the contents of `package_info.yaml`, see the documentation on [[package_info.yaml|Developer:-Package-Info-Yaml]].
 
 ### Generate the wrappers
 The CMake configuration for PyChaste contains rules for using `cppwg` to generate wrappers. To start the wrapper generation process, run:
