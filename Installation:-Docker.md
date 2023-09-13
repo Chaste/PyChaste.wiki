@@ -1,10 +1,8 @@
-To use the PyChaste Docker image:
+A docker container can be launched from an image which has PyChaste and Jupyter pre-installed. If you would like to use this method but do not have docker already installed, you can find detailed guidance [here](https://docs.docker.com/get-docker/) on installing docker. Docker Desktop is the recommended route to getting docker running on your system.  
 
-* Install Docker: detailed guidance on how to do this can be found on [docker.com](https://www.docker.com).
-
-* Launch a container with the `chaste/pychaste` docker image:
+If you already have docker installed, you can launch a PyChaste container with the following command:
 ```
 docker run -it --rm -p 8888:8888 chaste/pychaste
 ```
 
-* Open a web browser to http://localhost::8888 to interact with the Jupyter Notebook in the container.
+To open a jupyter notebook attached to the PyChaste container, launch a web browser and navigate to http://localhost::8888.
