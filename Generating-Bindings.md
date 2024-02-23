@@ -47,4 +47,4 @@ make -j4 project_PyChaste_Python_Bindings
 ```
 
 The code for the wrappers will be written to `PyChaste/dynamic/wrappers`.
-For guidance on compiling the wrappers into a Python module, see the documentation on [building PyChaste from source](https://chaste.github.io/installation#build-from-source).
+For guidance on compiling the wrappers into a Python module, see the documentation on [building PyChaste from source](https://chaste.github.io/pychaste/installation#build-from-source).
