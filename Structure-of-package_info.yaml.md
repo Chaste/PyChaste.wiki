@@ -3,7 +3,7 @@ The `package_info.yaml` file contains the configuration used to generate PyChast
 
 This page describes the structure of the `package_info.yaml` configuration file. A list of keys at each level is provided and an explanation is given for how the generated wrapper code is affected by the values set for each key.
 
-For guidance on creating PyChaste wrappers from the configuration file, see the documentation on [[generating bindings|Developer:-Bindings]].
+For guidance on creating PyChaste wrappers from the configuration file, see the documentation on [[generating bindings|generating-bindings]].
 
 # Top-level keys
 The top-level keys in `package_info.yaml` are:
