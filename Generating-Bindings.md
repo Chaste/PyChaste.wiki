@@ -1,5 +1,5 @@
 ### Overview
-PyChaste uses the [cppwg]( https://github.com/Chaste/cppwg.git) package to generate [Pybind11](https://pybind11.readthedocs.io/en/stable/) wrappers around Chaste classes. The cppwg package reads an input `package_info.yaml` configuration file to determine which classes to wrap. The guidance below describes how to `cppwg` to generate PyChaste wrappers.
+PyChaste uses the [cppwg]( https://github.com/Chaste/cppwg.git) package to generate [Pybind11](https://pybind11.readthedocs.io/en/stable/) wrappers around Chaste classes. The cppwg package reads an input `package_info.yaml` configuration file to determine which classes to wrap. The guidance below describes how to generate PyChaste wrappers.
 
 ### Setup cppwg
 See the [cppwg]( https://github.com/Chaste/cppwg.git) repository for setup instructions.
