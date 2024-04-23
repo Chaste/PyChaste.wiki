@@ -35,4 +35,6 @@ make project_PyChaste_Python_Bindings
 
 The wrappers will be written to `PyChaste/dynamic/wrappers`.
 
+### Compiling the wrappers
+
 For a guide on compiling the wrappers into a Python module, see [Building PyChaste from Source](https://chaste.github.io/pychaste/installation#build-from-source).
