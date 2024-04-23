@@ -24,7 +24,7 @@ cmake ..
 ```
 
 ### Update the wrapper configuration 
-Modify the configuration in `package_info.yaml` to add new classes to be wrapped. See [[package_info.yaml|structure-of-package_info.yaml]] for more details.
+Modify the configuration in `package_info.yaml` to add new classes to be wrapped. See [[Structure of package_info|structure-of-package_info.yaml]] for more details.
 
 ### Generate the wrappers
 The following calls `cppwg` to generate the wrappers:
